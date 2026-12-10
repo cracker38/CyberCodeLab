@@ -63,9 +63,11 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-line/80 bg-ink-950/90 backdrop-blur-md">
       <div className="page-wrap flex items-center justify-between gap-3 py-3">
         <Link to="/" className="flex shrink-0 items-center gap-2" aria-label="CyberCode Lab home">
-          <span className="grid h-9 w-9 place-items-center rounded-xl border border-accent/30 bg-gradient-to-br from-accent/15 to-sky-400/10 font-mono text-xs font-semibold text-accent shadow-[0_0_22px_rgba(45,212,191,0.08)]">
-            CC
-          </span>
+          <img
+            src="/cybercode-lab-logo.png"
+            alt=""
+            className="h-11 w-11 object-contain drop-shadow-[0_0_12px_rgba(45,212,191,0.16)]"
+          />
           <span className="font-semibold tracking-tight">CyberCode Lab</span>
         </Link>
         <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">

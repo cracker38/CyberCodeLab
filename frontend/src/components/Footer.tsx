@@ -5,7 +5,14 @@ export function Footer() {
     <footer className="mt-20 border-t border-line bg-ink-900">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
-          <p className="font-semibold">CyberCode Lab</p>
+          <div className="flex items-center gap-3">
+            <img
+              src="/cybercode-lab-logo.png"
+              alt=""
+              className="h-12 w-12 object-contain"
+            />
+            <p className="font-semibold">CyberCode Lab</p>
+          </div>
           <p className="mt-1 font-mono text-xs text-accent">Learn. Code. Practice. Secure.</p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
             Cybersecurity is not just something you read about. You learn it by understanding systems, writing code,

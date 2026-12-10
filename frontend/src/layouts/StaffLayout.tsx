@@ -32,9 +32,11 @@ export function StaffLayout() {
     <div className="min-h-screen lg:grid lg:grid-cols-[240px_1fr]">
       <aside className="border-b border-line bg-ink-900 lg:border-b-0 lg:border-r">
         <div className="flex items-center gap-2 px-5 py-4">
-          <span className="grid h-9 w-9 place-items-center rounded-xl border border-accent/30 bg-accent/10 font-mono text-xs font-semibold text-accent">
-            CC
-          </span>
+          <img
+            src="/cybercode-lab-logo.png"
+            alt=""
+            className="h-11 w-11 object-contain"
+          />
           <div>
             <p className="text-sm font-semibold leading-tight">CyberCode Lab</p>
             <p className="font-mono text-[10px] uppercase tracking-wider text-accent">

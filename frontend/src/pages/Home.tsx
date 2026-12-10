@@ -131,6 +131,49 @@ export function HomePage() {
       )}
 
       <section className="page-wrap py-16">
+        <div className="surface overflow-hidden">
+          <div className="grid items-center lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="p-6 sm:p-8 lg:p-10">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Technology services</p>
+              <h2 className="mt-3 text-3xl font-semibold text-white">Your trusted partner in technology</h2>
+              <p className="mt-3 max-w-2xl leading-relaxed text-slate-400">
+                Build, secure, and grow with practical support across software, web, mobile, infrastructure,
+                cybersecurity, AI, training, and troubleshooting.
+              </p>
+              <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                {[
+                  ["Software & Web Development", "Modern websites and applications"],
+                  ["Mobile App Development", "Purpose-built mobile experiences"],
+                  ["Cybersecurity Services", "Defensive security and risk support"],
+                  ["Network Installation & Support", "Reliable connected infrastructure"],
+                  ["AI Solutions & Automation", "Practical, responsible automation"],
+                  ["IT Support & Troubleshooting", "Fast help for technical problems"],
+                  ["Coding Training", "Structured technical learning"],
+                  ["Security Awareness Training", "People-focused security education"],
+                ].map(([title, text]) => (
+                  <div key={title} className="rounded-xl border border-white/[0.08] bg-ink-950/60 p-4">
+                    <h3 className="text-sm font-semibold text-white">{title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{text}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href="tel:+250785354935" className="btn-primary">+250 785 354 935</a>
+                <a href="mailto:info@cybercodelab.com" className="btn-ghost">info@cybercodelab.com</a>
+              </div>
+            </div>
+            <div className="border-t border-line bg-black/20 p-4 lg:border-l lg:border-t-0">
+              <img
+                src="/cybercode-lab-services.png"
+                alt="CyberCode Lab technology services"
+                className="mx-auto max-h-[680px] w-full rounded-xl object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="page-wrap py-16">
         <h2 className="text-2xl font-semibold">How it works</h2>
         <p className="mt-2 max-w-2xl text-slate-400">One loop. You do not jump to “hacking” before you can explain the system.</p>
         <div className="mt-8 grid gap-4 md:grid-cols-4">
