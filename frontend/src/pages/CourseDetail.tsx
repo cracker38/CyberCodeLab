@@ -99,18 +99,25 @@ export function CourseDetailPage() {
   return (
     <>
       <Seo title={course.title} description={course.description} path={`/courses/${course.slug}`} />
-      <div className="mx-auto max-w-4xl px-4 py-12">
+      <div className="page-wrap py-8 sm:py-12">
         <Breadcrumbs items={[{ to: "/courses", label: "Courses" }, { label: course.title }]} />
-        <p className="font-mono text-xs uppercase tracking-widest text-accent">{course.category}</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{course.title}</h1>
-        {course.subtitle && <p className="mt-3 text-lg text-slate-300">{course.subtitle}</p>}
-        <p className="mt-3 max-w-3xl leading-relaxed text-slate-400">{course.description}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Badge>{course.level}</Badge>
-          <Badge>{`${course.estimatedHours} hours`}</Badge>
-          <Badge>{`${modules.length} modules`}</Badge>
-          <Badge>{`${lessonCount} lessons`}</Badge>
-        </div>
+        <section className="surface relative mt-5 overflow-hidden border-white/[.07] bg-gradient-to-br from-[#142129] via-[#10191f] to-[#0d141a] p-5 sm:p-8 lg:p-10">
+          <div aria-hidden className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-accent/[.08] blur-[80px]" />
+          <div className="relative max-w-3xl">
+            <p className="eyebrow">{course.category} · {course.level}</p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-[-.035em] text-white sm:text-5xl">{course.title}</h1>
+            {course.subtitle && <p className="mt-3 text-lg text-slate-200">{course.subtitle}</p>}
+            <p className="mt-4 max-w-3xl leading-relaxed text-slate-400">{course.description}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Badge>{course.level}</Badge><Badge>{`${course.estimatedHours} hours`}</Badge><Badge>{`${modules.length} modules`}</Badge><Badge>{`${lessonCount} lessons`}</Badge>
+            </div>
+          </div>
+          <div className="relative mt-7 grid gap-3 border-t border-white/[.08] pt-5 sm:grid-cols-3">
+            <HeroDetail label="Learning format" value="Focused lessons + practice" />
+            <HeroDetail label="Your progress" value={`${progress.completed} of ${progress.total} lessons complete`} />
+            <HeroDetail label="Next action" value={continueLesson ? "Continue where you left off" : access.available ? "Start with lesson one" : "Review access requirements"} />
+          </div>
+        </section>
 
         {entryExam && (
           <section className="surface mt-8 border border-accent/20 p-5 sm:p-6" aria-labelledby="entry-exam-title">
@@ -195,7 +202,7 @@ export function CourseDetailPage() {
           </section>
         )}
 
-        <section className="surface mt-8 p-5 sm:p-6" aria-label="Course progress">
+        <section className="surface mt-8 border-accent/10 p-5 sm:p-6" aria-label="Course progress">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-widest text-slate-400">Course progress</p>
@@ -251,7 +258,7 @@ export function CourseDetailPage() {
             {modules.map((m, moduleIndex) => {
               const duration = m.lessons.reduce((sum, lesson) => sum + lesson.durationMinutes, 0);
               return (
-            <details key={m.id} className="surface group overflow-hidden">
+            <details key={m.id} open={moduleIndex === 0} className="surface group overflow-hidden">
                   <summary className="flex cursor-pointer list-none items-center gap-3 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent [&::-webkit-details-marker]:hidden sm:gap-4 sm:p-5">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-accent/15 bg-accent/10 text-accent" aria-hidden="true">
                       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -387,4 +394,8 @@ export function CourseDetailPage() {
       </div>
     </>
   );
+}
+
+function HeroDetail({ label, value }: { label: string; value: string }) {
+  return <div className="rounded-xl border border-white/[.06] bg-black/[.12] px-3.5 py-3"><p className="font-mono text-[9px] uppercase tracking-widest text-slate-500">{label}</p><p className="mt-1.5 text-xs font-medium text-slate-200 sm:text-sm">{value}</p></div>;
 }

@@ -114,16 +114,17 @@ export function DashboardPage() {
   return (
     <>
       <Seo title="Dashboard" description="Your CyberCode Lab learning progress." path="/dashboard" />
-      <div className="page-wrap py-10 sm:py-12">
-        <header className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Learner workspace</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Welcome back, {firstName}.
-            </h1>
-            <p className="mt-2 text-sm text-slate-400">A clear view of what you’ve learned and what comes next.</p>
+      <div className="page-wrap py-8 sm:py-12">
+        <header className="surface relative overflow-hidden border-white/[.07] bg-gradient-to-br from-[#142129] via-[#10191f] to-[#0d141a] p-5 sm:p-8">
+          <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-accent/[.08] blur-[80px]" />
+          <div className="relative flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <p className="eyebrow">Your learning workspace</p>
+              <h1 className="mt-2 text-3xl font-semibold tracking-[-.035em] text-white sm:text-4xl">Welcome back, {firstName}.</h1>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">Pick up a lesson, review your progress, or choose a new skill to work on.</p>
+            </div>
+            <Link className="btn-ghost" to="/learn">View learning roadmap <span aria-hidden="true">→</span></Link>
           </div>
-          <Link className="btn-ghost" to="/learn">Open learning roadmap</Link>
         </header>
 
         <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Learning statistics">
@@ -287,7 +288,7 @@ function SectionHeading({ title, action }: { title: string; action?: ReactNode }
 
 function Stat({ label, value, detail, mark }: { label: string; value: number; detail: string; mark: string }) {
   return (
-    <div className="surface relative overflow-hidden p-4 sm:p-5">
+    <div className="surface stat-card relative overflow-hidden p-4 transition hover:-translate-y-0.5 hover:border-accent/20 sm:p-5">
       <span aria-hidden="true" className="absolute right-4 top-4 font-mono text-[10px] text-slate-600">{mark}</span>
       <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</p>
       <p className="mt-3 text-3xl font-semibold tabular-nums text-white">{value}</p>

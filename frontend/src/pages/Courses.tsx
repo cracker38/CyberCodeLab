@@ -41,6 +41,7 @@ export function CoursesPage() {
     ...group,
     courses: courses.filter((course) => course.level === group.value),
   })).filter((group) => group.courses.length > 0);
+  const activeFilters = Number(Boolean(search)) + Number(Boolean(level)) + Number(Boolean(category));
 
   useEffect(() => {
     setLoading(true);
@@ -64,14 +65,12 @@ export function CoursesPage() {
       <div className="page-wrap py-12">
         <PageHeader kicker="Learn · Courses" title="Structured courses">
           <p>
-            Build skills across authorized security testing, defensive operations, cloud, secure software, forensics, and governance. Courses include
-            organized modules, focused lessons, practical exercises, and knowledge checks. Follow the levels from basic
-            beginner foundations through intermediate practice to advanced specializations. Sign in to save progress.
+            Choose a skill path, learn in focused lessons, then put each idea into practice. Your progress is saved when you sign in.
           </p>
         </PageHeader>
         <Link
           to="/paths/ethical-penetration-testing"
-          className="surface mt-7 flex items-center gap-4 p-4 transition-colors hover:border-accent/40 sm:p-5"
+          className="surface group mt-7 flex items-center gap-4 overflow-hidden border-accent/15 bg-gradient-to-r from-accent/[.08] via-[#101820] to-[#101820] p-4 transition-colors hover:border-accent/40 sm:p-5"
         >
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-accent/15 bg-accent/10 text-accent" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -85,7 +84,11 @@ export function CoursesPage() {
           </span>
           <span className="hidden shrink-0 text-sm font-medium text-accent sm:block">Explore path <span aria-hidden="true">→</span></span>
         </Link>
-        <div className="mt-8 overflow-x-auto pb-1" role="group" aria-label="Filter courses by level">
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
+          <div><p className="eyebrow">Course library</p><h2 className="mt-1 text-xl font-semibold text-white">Find your next skill</h2></div>
+          {!loading && !error && <p className="text-sm text-slate-400" aria-live="polite">{courses.length} {courses.length === 1 ? "course" : "courses"}{activeFilters ? " found" : " available"}</p>}
+        </div>
+        <div className="mt-5 overflow-x-auto pb-1" role="group" aria-label="Filter courses by level">
           <div className="flex w-max min-w-full gap-2">
             <button
               type="button"
@@ -109,9 +112,9 @@ export function CoursesPage() {
             ))}
           </div>
         </div>
-        <div className="surface mt-4 grid gap-4 p-4 md:grid-cols-2">
-          <Field label="Search">
-            <input className={inputClass} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Title or topic" />
+        <div className="surface mt-4 grid gap-4 p-4 md:grid-cols-[1.3fr_1fr_auto] md:items-end">
+          <Field label="Search courses">
+            <input className={inputClass} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Try “networking” or “Python”" type="search" />
           </Field>
           <Field label="Category">
             <select className={inputClass} value={category} onChange={(e) => setCategory(e.target.value)}>
@@ -123,6 +126,7 @@ export function CoursesPage() {
               ))}
             </select>
           </Field>
+          {activeFilters > 0 && <button type="button" className="btn-ghost min-h-[42px] !px-3 text-xs" onClick={() => { setQ(""); setLevel(""); setCategory(""); }}>Clear filters <span className="text-slate-500">{activeFilters}</span></button>}
         </div>
         <AsyncState
           loading={loading}
@@ -145,7 +149,7 @@ export function CoursesPage() {
                     {group.courses.length} {group.courses.length === 1 ? "course" : "courses"}
                   </span>
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {group.courses.map((c) => (
                     <CardLink
                       key={c.id}

@@ -5,19 +5,19 @@ export default {
     extend: {
       colors: {
         ink: {
-          950: "#07090d",
-          900: "#0c1118",
-          800: "#121924",
-          700: "#1a2433",
+          950: "#080d12",
+          900: "#0d141a",
+          800: "#131d24",
+          700: "#1a2930",
         },
-        line: "#243044",
+        line: "#25353a",
         accent: {
-          DEFAULT: "#2dd4bf",
-          dim: "#115e59",
+          DEFAULT: "#62d8b8",
+          dim: "#215b50",
         },
       },
       fontFamily: {
-        sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+        sans: ['"Inter"', '"IBM Plex Sans"', "system-ui", "sans-serif"],
         mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
       },
       boxShadow: {

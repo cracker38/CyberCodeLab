@@ -60,15 +60,15 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-ink-950/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-white/[.07] bg-[#090f14]/90 backdrop-blur-xl">
       <div className="page-wrap flex items-center justify-between gap-3 py-3">
-        <Link to="/" className="flex shrink-0 items-center gap-2" aria-label="CyberCode Lab home">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="CyberCode Lab home">
           <img
             src="/cybercode-lab-logo.png"
             alt=""
-            className="h-11 w-11 object-contain drop-shadow-[0_0_12px_rgba(45,212,191,0.16)]"
+            className="h-10 w-10 object-contain drop-shadow-[0_0_12px_rgba(98,216,184,0.16)]"
           />
-          <span className="font-semibold tracking-tight">CyberCode Lab</span>
+          <span className="font-semibold tracking-tight text-white">CyberCode<span className="text-accent"> Lab</span><span className="ml-2 hidden border-l border-white/10 pl-2 font-mono text-[9px] font-normal uppercase tracking-widest text-slate-500 xl:inline">Learn securely</span></span>
         </Link>
         <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
           {links.map((l) => (
@@ -76,8 +76,8 @@ export function Navbar() {
               key={l.to}
               to={l.to}
               className={({ isActive }) =>
-                `rounded-md px-2.5 py-1.5 text-sm transition ${
-                  isActive ? "bg-ink-800 text-white" : "text-slate-400 hover:bg-ink-800/60 hover:text-white"
+                `rounded-lg px-3 py-2 text-[13px] transition ${
+                  isActive ? "bg-white/[.07] text-white" : "text-slate-400 hover:bg-white/[.04] hover:text-white"
                 }`
               }
             >
@@ -118,7 +118,7 @@ export function Navbar() {
           )}
         </div>
         <button
-          className="rounded-md border border-line px-3 py-1.5 text-sm lg:hidden"
+          className="rounded-xl border border-white/10 bg-white/[.035] px-3.5 py-2 text-sm text-slate-200 transition hover:border-accent/30 lg:hidden"
           type="button"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
@@ -137,7 +137,7 @@ export function Navbar() {
             aria-label="Close menu"
             onClick={() => setOpen(false)}
           />
-          <div id="mobile-nav" className="relative z-50 border-t border-line bg-ink-950 px-4 py-3">
+          <div id="mobile-nav" className="relative z-50 border-t border-white/[.07] bg-[#0a1116] px-4 py-4 shadow-2xl">
             <div className="flex flex-col gap-1">
               {links.map((l) => (
                 <NavLink
