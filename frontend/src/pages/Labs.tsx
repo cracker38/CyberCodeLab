@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Seo } from "../components/Seo";
-import { AsyncState, CardLink, Field, Notice, PageHeader, inputClass } from "../components/ui";
+import { AsyncState, CardLink, Field, PageHeader, inputClass } from "../components/ui";
 import { useAuth } from "../hooks/useAuth";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { queryString } from "../lib/query";
@@ -46,9 +46,6 @@ export function LabsPage() {
             you copied a command.
           </p>
         </PageHeader>
-        <div className="mt-6 max-w-2xl">
-          <Notice>Educational / Authorized Environment Only</Notice>
-        </div>
         <div className="surface mt-8 grid gap-4 p-4 md:grid-cols-3">
           <Field label="Search">
             <input className={inputClass} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Lab title or skill" />
