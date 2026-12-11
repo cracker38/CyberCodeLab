@@ -4,9 +4,8 @@ function apiBaseUrl(): string {
 
   if (import.meta.env.DEV) return "http://localhost:4000";
 
-  // Never make a deployed HTTPS site call localhost on the visitor's device.
-  // Configure VITE_API_URL or a same-origin /api reverse proxy in production.
-  return "";
+  // Deployed default for CyberCode Lab. VITE_API_URL can override it for another environment.
+  return "https://cybercodelab-1.onrender.com";
 }
 
 const API = apiBaseUrl();

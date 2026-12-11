@@ -22,6 +22,12 @@ function parseOrigins(): string[] {
     .split(",")
     .map((s) => s.trim().replace(/\/$/, ""))
     .filter(Boolean);
+  for (const productionOrigin of [
+    "https://cyber-code-lab.vercel.app",
+    "https://cyber-code-lab-1q26.vercel.app",
+  ]) {
+    if (isProd) origins.push(productionOrigin);
+  }
   if (origins.length === 0) {
     if (isProd) throw new Error("Set FRONTEND_ORIGIN to the production frontend origin(s).");
     return ["http://localhost:5173"];
